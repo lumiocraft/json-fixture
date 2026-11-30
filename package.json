@@ -1,0 +1,21 @@
+{
+  "name": "json-fixture",
+  "version": "0.1.0",
+  "description": "One JSON file in, a full mock REST API out: CRUD, filtering, sorting, pagination, search, nested routes and an OpenAPI spec.",
+  "type": "module",
+  "bin": {
+    "json-fixture": "bin/json-fixture.js"
+  },
+  "main": "src/server.js",
+  "files": ["bin", "src", "README.md", "LICENSE"],
+  "scripts": {
+    "test": "node --test test/query.test.js test/server.test.js test/cli.test.js"
+  },
+  "engines": { "node": ">=18" },
+  "keywords": ["mock", "rest", "api", "fixture", "json", "openapi", "testing", "devtools"],
+  "license": "MIT",
+  "author": "Lumio",
+  "repository": { "type": "git", "url": "git+https://github.com/botyoiu852/lumio-json-fixture.git" },
+  "bugs": { "url": "https://github.com/botyoiu852/lumio-json-fixture/issues" },
+  "homepage": "https://github.com/botyoiu852/lumio-json-fixture#readme"
+}

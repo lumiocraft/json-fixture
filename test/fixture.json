@@ -1,0 +1,12 @@
+{
+  "posts": [
+    { "id": 1, "title": "Hello world", "body": "First post about widgets", "views": 12, "published": true, "authorId": 1 },
+    { "id": 2, "title": "Second post", "body": "More about widgets and gadgets", "views": 3, "published": false, "authorId": 1 },
+    { "id": 3, "title": "Gadget review", "body": "A long look at one gadget", "views": 47, "published": true, "authorId": 2 }
+  ],
+  "authors": [
+    { "id": 1, "name": "Ada", "email": "ada@example.com" },
+    { "id": 2, "name": "Grace", "email": "grace@example.com" }
+  ],
+  "settings": { "siteName": "Widget Weekly", "theme": "light" }
+}
