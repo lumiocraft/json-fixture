@@ -15,7 +15,7 @@
   "keywords": ["mock", "rest", "api", "fixture", "json", "openapi", "testing", "devtools"],
   "license": "MIT",
   "author": "Lumio",
-  "repository": { "type": "git", "url": "git+https://github.com/botyoiu852/lumio-json-fixture.git" },
-  "bugs": { "url": "https://github.com/botyoiu852/lumio-json-fixture/issues" },
-  "homepage": "https://github.com/botyoiu852/lumio-json-fixture#readme"
+  "repository": { "type": "git", "url": "git+https://github.com/lumiocraft/lumio-json-fixture.git" },
+  "bugs": { "url": "https://github.com/lumiocraft/lumio-json-fixture/issues" },
+  "homepage": "https://github.com/lumiocraft/lumio-json-fixture#readme"
 }

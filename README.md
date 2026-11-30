@@ -19,7 +19,7 @@ $ curl localhost:4010/
 {"collections":["repos"],"singletons":[],"counts":{"repos":32}}
 
 $ curl "localhost:4010/repos?fork=false&_sort=name&_limit=3&_fields=name,language"
-[{"name":"bi-k","language":"none"},{"name":"botyoiu852","language":"none"},{"name":"coka","language":"JavaScript"}]
+[{"name":"bi-k","language":"none"},{"name":"lumiocraft","language":"none"},{"name":"coka","language":"JavaScript"}]
 
 $ curl "localhost:4010/repos?_q=lumio&_limit=2&_fields=name,created"
 [{"name":"lumio-aquarium","created":"2026-11-30"},{"name":"lumio-beatcat","created":"2026-11-30"}]
