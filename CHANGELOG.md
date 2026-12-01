@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Docs: README screenshot and transcript recaptured from a new real run, drawn on a warm charcoal background with no blue or purple. No code change.
+
 ## 0.1.0 - 2026-11-30
 
 First release.
