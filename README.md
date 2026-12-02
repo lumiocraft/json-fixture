@@ -8,7 +8,7 @@ Front-end work stalls waiting for a backend. `json-fixture` takes the file you a
 
 ![json-fixture serving a REST API from a JSON file](docs/terminal.png)
 
-Real run against a 59-row export of this account's GitHub repositories:
+Real run against a 72-row export of the lumiocraft account's GitHub repositories:
 
 ```console
 $ json-fixture repos.json
@@ -18,19 +18,19 @@ listening  http://127.0.0.1:4010
 collections repos
 
 $ curl localhost:4010/
-{"collections":["repos"],"singletons":[],"counts":{"repos":59}}
+{"collections":["repos"],"singletons":[],"counts":{"repos":72}}
 
 $ curl 'localhost:4010/repos?fork=false&_sort=name&_limit=3&_fields=name,language'
-[{"name":"bi-k","language":"none"},{"name":"coka","language":"JavaScript"},{"name":"coken","language":"JavaScript"}]
+[{"name":"aimflick","language":"JavaScript"},{"name":"aquarium","language":"Go"},{"name":"beatcat","language":"Go"}]
 
-$ curl 'localhost:4010/repos?_q=lumio&_limit=2&_fields=name,created'
-[{"name":"lumio-aimflick","created":"2026-12-01"},{"name":"lumio-aquarium","created":"2026-11-30"}]
+$ curl 'localhost:4010/repos?_q=cat&_limit=2&_fields=name,created'
+[{"name":"beatcat","created":"2026-11-30"},{"name":"tapcat","created":"2026-11-30"}]
 
-$ curl -X POST -d '{"name":"lumio-fixture-demo","language":"JSON"}' localhost:4010/repos
-{"name":"lumio-fixture-demo","language":"JSON","id":1}
+$ curl -X POST -d '{"name":"json-fixture-demo","language":"JSON"}' localhost:4010/repos
+{"name":"json-fixture-demo","language":"JSON","id":1}
 
 $ curl localhost:4010/__stats
-{"requests":5,"collections":{"repos":60}}
+{"requests":5,"collections":{"repos":73}}
 ```
 
 Filter, sort, page and project in one query string; the new row got the next free id without being told one.
