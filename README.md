@@ -1,6 +1,6 @@
 # json-fixture
 
-[![CI](https://github.com/lumiocraft/lumio-json-fixture/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/lumio-json-fixture/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f)](LICENSE) ![node](https://img.shields.io/badge/node-%3E%3D18-339933) ![dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)
+[![CI](https://github.com/lumiocraft/json-fixture/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/json-fixture/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f)](LICENSE) ![node](https://img.shields.io/badge/node-%3E%3D18-339933) ![dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)
 
 One JSON file in, a working mock REST API out. CRUD, filtering, sorting, pagination, search, nested routes, an OpenAPI spec generated from your data, and a reset endpoint, in a single command with no dependencies.
 
@@ -38,13 +38,13 @@ Filter, sort, page and project in one query string; the new row got the next fre
 ## Install
 
 ```console
-$ npm install --global github:lumiocraft/lumio-json-fixture
+$ npm install --global github:lumiocraft/json-fixture
 ```
 
 or without installing:
 
 ```console
-$ npx github:lumiocraft/lumio-json-fixture data.json
+$ npx github:lumiocraft/json-fixture data.json
 ```
 
 Node 18 or newer. No dependencies.
