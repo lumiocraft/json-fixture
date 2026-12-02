@@ -6,7 +6,17 @@ One JSON file in, a working mock REST API out. CRUD, filtering, sorting, paginat
 
 Front-end work stalls waiting for a backend. `json-fixture` takes the file you already have and serves it the way a real API would, so a list page, a form and a delete button can all be built and tested before anyone writes a route.
 
-![json-fixture serving a REST API from a JSON file](docs/terminal.png)
+**1. Input.** One JSON file, two arrays.
+
+![Input: db.json](docs/1-input.png)
+
+**2. Run.** Start the server and read a collection and one row.
+
+![Run: json-fixture serving db.json](docs/2-run.png)
+
+**3. Result.** Filter, sort, project fields and create a row with the next free id.
+
+![Result: query, POST and stats](docs/3-result.png)
 
 Real run against a 72-row export of the lumiocraft account's GitHub repositories:
 
