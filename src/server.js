@@ -193,6 +193,9 @@ export function createServer(data, options = {}) {
         if (!body || typeof body !== "object" || Array.isArray(body)) return fail(response, 400, "expected a JSON object");
         const index = rows.indexOf(row);
         const next = method === "PUT" ? { ...body, id: body.id ?? row.id } : { ...row, ...body };
+        if (String(next.id) !== String(row.id) && rows.some((other) => other !== row && String(other.id) === String(next.id))) {
+          return fail(response, 409, `id ${next.id} already exists`);
+        }
         rows[index] = next;
         return send(response, 200, next);
       }

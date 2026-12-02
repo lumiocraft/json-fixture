@@ -64,3 +64,22 @@ test("matchesFilter handles a missing field without throwing", () => {
   assert.equal(matchesFilter({}, { field: "nope", operator: "eq", value: "x" }), false);
   assert.equal(matchesFilter({}, { field: "nope", operator: "exists", value: "false" }), true);
 });
+
+import { applyQuery as applyQ2, parseQuery as parseQ2 } from "../src/query.js";
+import assert2 from "node:assert/strict";
+import { test as test2 } from "node:test";
+
+test2("bad paging values are rejected instead of silently ignored", () => {
+  for (const q of ["_limit=abc", "_limit=-1", "_page=0", "_page=1.5", "_limit="]) {
+    assert2.throws(() => parseQ2(new URLSearchParams(q)), /must be a whole number/);
+  }
+});
+
+test2("missing values sort last in both directions, and array fields match any element", () => {
+  const rows = [{ id: 1, v: null }, { id: 2, v: 5 }, { id: 3, v: 9, tags: ["a", "b"] }];
+  const asc = applyQ2(rows, parseQ2(new URLSearchParams("_sort=v")));
+  const desc = applyQ2(rows, parseQ2(new URLSearchParams("_sort=v&_order=desc")));
+  assert2.deepEqual(asc.rows.map((r) => r.id), [2, 3, 1]);
+  assert2.deepEqual(desc.rows.map((r) => r.id), [3, 2, 1]);
+  assert2.deepEqual(applyQ2(rows, parseQ2(new URLSearchParams("tags=b"))).rows.map((r) => r.id), [3]);
+});

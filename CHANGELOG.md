@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- `_page` and `_limit` reject values that are not whole numbers with a 400 (they used to be ignored and return everything).
+- `PATCH` and `PUT` can no longer give a row an id that another row already has (409).
+- Rows with a missing or null sort field come last in both directions.
+- Equality filters match any element of an array field.
+
+## Unreleased
+
 - Docs: README screenshot and transcript recaptured from a new real run, drawn on a warm charcoal background with no blue or purple. No code change.
 
 ## 0.1.0 - 2026-11-30

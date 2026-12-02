@@ -151,3 +151,12 @@ test("an unknown collection is a 404 that names the known ones", async () => {
   assert.equal(result.status, 404);
   assert.deepEqual(result.body.collections, ["posts", "authors"]);
 });
+
+test("PATCH cannot take another row's id", async () => {
+  const created = await (await fetch(`${base}/__stats`)).json();
+  const name = Object.keys(created.collections)[0];
+  const rows = await (await fetch(`${base}/${name}?_limit=2`)).json();
+  if (rows.length < 2 || rows[0].id === undefined) return;
+  const response = await fetch(`${base}/${name}/${rows[0].id}`, { method: "PATCH", body: JSON.stringify({ id: rows[1].id }) });
+  assert.equal(response.status, 409);
+});

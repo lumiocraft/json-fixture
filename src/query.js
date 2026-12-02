@@ -4,6 +4,14 @@
 
 const OPERATORS = new Set(["ne", "gt", "gte", "lt", "lte", "like", "in", "exists"]);
 
+function positiveInt(key, value, min) {
+  const number = Number(value);
+  if (value.trim() === "" || !Number.isInteger(number) || number < min) {
+    throw new Error(`${key} must be a whole number of ${min} or more, got "${value}"`);
+  }
+  return number;
+}
+
 export function parseQuery(searchParams) {
   const filters = [];
   const options = { sort: "", order: "asc", page: 0, limit: 0, fields: [], q: "", embed: [] };
@@ -11,8 +19,8 @@ export function parseQuery(searchParams) {
     const key = rawKey.trim();
     if (key === "_sort") { options.sort = value; continue; }
     if (key === "_order") { options.order = value.toLowerCase() === "desc" ? "desc" : "asc"; continue; }
-    if (key === "_page") { options.page = Math.max(1, Number(value) || 1); continue; }
-    if (key === "_limit") { options.limit = Math.max(0, Number(value) || 0); continue; }
+    if (key === "_page") { options.page = positiveInt(key, value, 1); continue; }
+    if (key === "_limit") { options.limit = positiveInt(key, value, 0); continue; }
     if (key === "_fields") { options.fields = value.split(",").map((part) => part.trim()).filter(Boolean); continue; }
     if (key === "_q") { options.q = value; continue; }
     if (key === "_embed") { options.embed = value.split(",").map((part) => part.trim()).filter(Boolean); continue; }
@@ -52,7 +60,9 @@ export function matchesFilter(row, filter) {
       const present = actual !== undefined && actual !== null && actual !== "";
       return expected === "false" ? !present : present;
     }
-    default: return String(actual) === expected;
+    default:
+      if (Array.isArray(actual)) return actual.some((item) => String(item) === expected);
+      return String(actual) === expected;
   }
 }
 
@@ -81,7 +91,13 @@ export function applyQuery(rows, query) {
   }
   if (query.options.sort) {
     const direction = query.options.order === "desc" ? -1 : 1;
-    result = [...result].sort((a, b) => direction * comparable(readField(a, query.options.sort), readField(b, query.options.sort)));
+    const missing = (value) => value === undefined || value === null;
+    result = [...result].sort((a, b) => {
+      const x = readField(a, query.options.sort);
+      const y = readField(b, query.options.sort);
+      if (missing(x) || missing(y)) return comparable(x, y); // missing values always go last
+      return direction * comparable(x, y);
+    });
   }
   const total = result.length;
   if (query.options.limit) {

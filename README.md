@@ -86,7 +86,7 @@ Rows do not need an `id`: a created row gets the next free integer after the hig
 | `GET` | `/:collection/:id` | One row, or a 404 naming the collection. |
 | `POST` | `/:collection` | Create. `201`, `Location` header, next free id. `409` if the id exists. |
 | `PUT` | `/:collection/:id` | Replace the row, keeping its id unless the body sets one. |
-| `PATCH` | `/:collection/:id` | Merge the body into the row. |
+| `PATCH` | `/:collection/:id` | Merge the body into the row. `409` if the body sets an id that another row already has (same for `PUT`). |
 | `DELETE` | `/:collection/:id` | Remove it. `204`. |
 | `GET` | `/:parent/:id/:child` | Child rows whose `<parent>Id` matches the parent id (`/authors/1/posts` reads `posts[].authorId`). |
 | `GET` | `/:parent/:id/:child/:childId` | One child, only if it belongs to that parent. |
@@ -100,14 +100,14 @@ Every response carries permissive CORS headers and `OPTIONS` is answered, so a b
 
 | Key | Example | Meaning |
 | --- | --- | --- |
-| `field=value` | `?published=true` | Equality. |
+| `field=value` | `?published=true` | Equality. On an array field, matches when any element equals the value (`?tags=a`). |
 | `field_ne=` | `?title_ne=Draft` | Not equal. |
 | `field_gt=` `_gte=` `_lt=` `_lte=` | `?views_gt=10` | Numeric comparison. |
 | `field_like=` | `?title_like=gadget` | Case-insensitive substring. |
 | `field_in=` | `?language_in=Go,Rust` | One of a comma list. |
 | `field_exists=` | `?body_exists=false` | Field present (`true`) or missing/empty (`false`). |
-| `_sort` `_order` | `?_sort=views&_order=desc` | Sort one field, `asc` (default) or `desc`. |
-| `_page` `_limit` | `?_limit=20&_page=2` | Paging, 1-based, with `x-total-count` for the total. |
+| `_sort` `_order` | `?_sort=views&_order=desc` | Sort one field, `asc` (default) or `desc`. Rows without the field always come last. |
+| `_page` `_limit` | `?_limit=20&_page=2` | Paging, 1-based, with `x-total-count` for the total. A value that is not a whole number gets a `400`. |
 | `_fields` | `?_fields=id,name` | Project the listed fields only. |
 | `_q` | `?_q=widget` | Case-insensitive search across every string and number field. |
 | `_embed` | `/authors/2?_embed=posts` | Add the child rows for one row. |
@@ -160,7 +160,7 @@ await fetch(`${base}/__reset`, { method: "POST" });
 $ npm test
 ```
 
-29 tests on the Node built-in test runner: query parsing and every operator, sorting, paging, projection, search, nested and embedded routes, CRUD with id assignment and conflict handling, invalid bodies, the OpenAPI output, reset, CORS, read-only mode and the CLI exit codes.
+32 tests on the Node built-in test runner: query parsing and every operator, sorting, paging, projection, search, nested and embedded routes, CRUD with id assignment and conflict handling, invalid bodies, the OpenAPI output, reset, CORS, read-only mode and the CLI exit codes.
 
 ## License
 
