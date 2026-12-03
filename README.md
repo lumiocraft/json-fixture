@@ -45,6 +45,22 @@ $ curl localhost:4010/__stats
 
 Filter, sort, page and project in one query string; the new row got the next free id without being told one.
 
+## Start here
+
+1. Install it:
+
+   ```sh
+   npm install --global github:lumiocraft/json-fixture
+   ```
+
+2. Serve a JSON file as a REST API:
+
+   ```sh
+   json-fixture data.json
+   ```
+
+3. It prints the URL and the routes it built from your arrays. [Routes](#routes) lists what each one answers.
+
 ## Install
 
 ```console
