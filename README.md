@@ -18,7 +18,7 @@ Front-end work stalls waiting for a backend. `json-fixture` takes the file you a
 
 ![Result: query, POST and stats](docs/3-result.png)
 
-Real run against a 72-row export of the lumiocraft account's GitHub repositories:
+Real run against an export of the lumiocraft account's public GitHub repositories (74 rows at the time of this run):
 
 ```console
 $ json-fixture repos.json
@@ -28,19 +28,19 @@ listening  http://127.0.0.1:4010
 collections repos
 
 $ curl localhost:4010/
-{"collections":["repos"],"singletons":[],"counts":{"repos":72}}
+{"collections":["repos"],"singletons":[],"counts":{"repos":74}}
 
 $ curl 'localhost:4010/repos?fork=false&_sort=name&_limit=3&_fields=name,language'
-[{"name":"aimflick","language":"JavaScript"},{"name":"aquarium","language":"Go"},{"name":"beatcat","language":"Go"}]
+[{"name":"aimflick","language":"JavaScript"},{"name":"aquarium","language":"Go"},{"name":"beatpet","language":"Go"}]
 
 $ curl 'localhost:4010/repos?_q=cat&_limit=2&_fields=name,created'
-[{"name":"beatcat","created":"2026-11-30"},{"name":"tapcat","created":"2026-11-30"}]
+[{"name":"tapcat","created":"2026-12-02"}]
 
 $ curl -X POST -d '{"name":"json-fixture-demo","language":"JSON"}' localhost:4010/repos
 {"name":"json-fixture-demo","language":"JSON","id":1}
 
 $ curl localhost:4010/__stats
-{"requests":5,"collections":{"repos":73}}
+{"requests":5,"collections":{"repos":75}}
 ```
 
 Filter, sort, page and project in one query string; the new row got the next free id without being told one.
